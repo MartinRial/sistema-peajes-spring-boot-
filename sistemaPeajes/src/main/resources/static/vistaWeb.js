@@ -56,7 +56,7 @@ function submit(endPointUrl, urlEncodedData, method = 'POST') {
         const text = await response.text();
         //Si el servidor responede con error
         if(status<200 || status >299){
-            manejarError(status,text,endPointUrl,urlEncodedData);
+            manejarError(status, text);
             return;
         }
         //se ejecuta luego de finalizado el primer submit de la pagia
@@ -88,7 +88,7 @@ function submit(endPointUrl, urlEncodedData, method = 'POST') {
                    //si llega otro tipo de respuesta 
                   procesarRespuestaSubmit(text);
                 } catch (e) {
-                    console.error("No se encontro la funcion procesarRespuestaSubmit para la respuesta:",text);
+                    console.error("No se encontro la funcion procesarRespuestaSubmit.");
                 }
             }
              
@@ -98,17 +98,16 @@ function submit(endPointUrl, urlEncodedData, method = 'POST') {
         
     }).catch(error => {
         //Si no se puede hacer el fetch
-        manejarError(0,error.message,endPointUrl,urlEncodedData);
+        manejarError(0, error.message);
       
     });
 }
-function manejarError(status, text, url, data){
+function manejarError(status, text){
      try {
          //Definir para personalizar el manejo de errores en las paginas
          procesarErrorSubmit(status,text);
      } catch (e) {
-                console.error("url:" + url + "  data: " + data);
-                console.error("Error en submit:" + status, text);
+                console.error("Error en submit:", status);
                 document.body.innerHTML = '';
                 alert("Se produjo un error, detalles en consola");
      }

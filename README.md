@@ -29,7 +29,7 @@ Cuenta con interfaces diferenciadas para **administradores** y **propietarios**,
 | Server-Sent Events (SSE) | — |
 
 > **Nota**: la aplicación no utiliza base de datos.  
-> Toda la información se gestiona en memoria durante la ejecución, con datos de prueba precargados, ya que el objetivo principal del proyecto es el **diseño del dominio y la lógica de negocio**, no la persistencia.
+> Toda la información se gestiona en memoria durante la ejecución. El perfil predeterminado no precarga cuentas ni datos; los datos sintéticos se cargan únicamente con el perfil `desarrollo`.
 
 ---
 
@@ -85,6 +85,7 @@ src/
 │   │   ├── observador/         # Infraestructura del patrón Observer
 │   │   └── obligatorio/da/sistemaPeajes/
 │   │       ├── controladores/  # Controladores REST (Spring MVC)
+│   │       ├── configuracion/  # Configuración de datos de desarrollo
 │   │       ├── dominio/        # Modelo de dominio
 │   │       ├── dtos/           # Data Transfer Objects
 │   │       ├── servicios/      # Lógica de negocio + Fachada
@@ -143,14 +144,54 @@ src/
 
 ### Requisitos
 - Java 21
-- Maven (o wrapper incluido)
+- PowerShell
+- Maven Wrapper incluido
 
-### Pasos
-```bash
-git clone https://github.com/MartinRial/sistema-peajes-spring-boot.git
-cd sistemaPeajes/sistemaPeajes
-./mvnw spring-boot:run
+### Perfil predeterminado
+
+Desde la raíz del repositorio, ejecutar sin activar otro perfil. No se crean cuentas ni datos de demostración:
+
+```powershell
+Set-Location .\sistemaPeajes
+.\mvnw.cmd spring-boot:run
 ```
+
+### Perfil de desarrollo
+
+El perfil `desarrollo` carga los datos sintéticos en memoria. Requiere cinco contraseñas distintas, una por cuenta. No hay contraseñas predeterminadas. El siguiente ejemplo las solicita sin mostrarlas en pantalla y las mantiene en el entorno del proceso durante la ejecución:
+
+```powershell
+Set-Location .\sistemaPeajes
+
+function Set-SecretEnvironmentVariable([string]$name) {
+    $secureValue = Read-Host -Prompt $name -AsSecureString
+    $credential = [System.Net.NetworkCredential]::new('', $secureValue)
+    [Environment]::SetEnvironmentVariable($name, $credential.Password, 'Process')
+}
+
+$secretNames = @(
+    'SISTEMA_PEAJES_DEV_ADMIN_1_PASSWORD',
+    'SISTEMA_PEAJES_DEV_ADMIN_2_PASSWORD',
+    'SISTEMA_PEAJES_DEV_PROPIETARIO_1_PASSWORD',
+    'SISTEMA_PEAJES_DEV_PROPIETARIO_2_PASSWORD',
+    'SISTEMA_PEAJES_DEV_PROPIETARIO_DESHABILITADO_PASSWORD'
+)
+
+try {
+    foreach ($name in $secretNames) {
+        Set-SecretEnvironmentVariable $name
+    }
+
+    .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=desarrollo"
+}
+finally {
+    foreach ($name in $secretNames) {
+        Remove-Item "Env:$name" -ErrorAction SilentlyContinue
+    }
+}
+```
+
+El cargador valida que todas las variables estén presentes y que sus valores no estén vacíos ni repetidos antes de modificar la fachada. Si falta alguna, el arranque falla con el nombre de la variable requerida, sin mostrar valores.
 
 ## Trabajo en equipo
 Mi aporte principal se centró en:

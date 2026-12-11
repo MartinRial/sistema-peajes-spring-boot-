@@ -19,7 +19,6 @@
 
 urlIniciarVista = "/usuarios/propietarios/tablero/vistaConectada";
 urlRegistroSSE = "/usuarios/propietarios/tablero/registrarSSE"; // Al cargarse el menu admin se registra el SSE
-console.log("Panel");
 
 // ==========================================================
 // FUNCIONES PARA MOSTRAR DATOS DEL PROPIETARIO
@@ -30,8 +29,6 @@ console.log("Panel");
  * PASO 1 del CU: Nombre completo, Estado, Saldo actual
  */
 function mostrar_datosPropietario(datos) {
-  console.log("Datos del propietario:", datos);
-  
   // Actualizar nombre completo
   const ownerName = document.getElementById("ownerName");
   if (ownerName && datos.nombreCompleto) {
@@ -66,8 +63,6 @@ function mostrar_datosPropietario(datos) {
  * Información: Nombre de la bonificación, puesto, fecha de asignada
  */
 function mostrar_bonificacionesAsignadas(bonificaciones) {
-  console.log("Bonificaciones asignadas:", bonificaciones);
-  
   const bonificationsTable = document.getElementById("bonificationsTable");
   if (!bonificationsTable) return;
   
@@ -101,8 +96,6 @@ function mostrar_bonificacionesAsignadas(bonificaciones) {
  * Información: Matrícula, modelo, color, cantidad de tránsitos y monto total
  */
 function mostrar_vehiculosRegistrados(vehiculos) {
-  console.log("Vehículos registrados:", vehiculos);
-  
   const vehiclesTable = document.getElementById("vehiclesTable");
   if (!vehiclesTable) return;
   
@@ -139,8 +132,6 @@ function mostrar_vehiculosRegistrados(vehiculos) {
  *              monto bonificación, monto pagado, fecha y hora
  */
 function mostrar_transitosRealizados(transitos) {
-  console.log("Tránsitos realizados:", transitos);
-  
   const transitsTable = document.getElementById("transitsTable");
   if (!transitsTable) return;
   
@@ -180,8 +171,6 @@ function mostrar_transitosRealizados(transitos) {
  * Información: Fecha y hora, mensaje
  */
 function mostrar_notificaciones(notificaciones) {
-  console.log("Notificaciones:", notificaciones);
-  
   const notificationsList = document.getElementById("notificationsList");
   if (!notificationsList) return;
   

@@ -31,12 +31,10 @@ function establecerFechaActual() {
 establecerFechaActual();
 
 function handlePuestoChange(indice, objeto) {
-  console.log("Cargar tarifas para el puesto", indice, objeto);
   submit("/usuarios/admins/emular-transito/tarifas", serializarFormulario("emularTransitoForm"));
 }
 
 function handleEmularClick() {
-  console.log("Emular tránsito");
   submit("/usuarios/admins/emular-transito/registrar", serializarFormulario("emularTransitoForm"));
 }
 
@@ -63,7 +61,6 @@ function mostrar_puestos(puestos) {
 }
 
 function mostrar_tarifas(tarifas) {
-  console.log("Mostrar tarifas:", tarifas);
   const tarifasTableContainer = document.getElementById("tarifasTableContainer");
   tarifasTableContainer.innerHTML = crearTablaDesdeJson(tarifas);
   // Agregar clase "table table-sm table-bordered align-middle" a la tabla generada
@@ -82,8 +79,6 @@ async function mostrar_exito(mensaje) {
 }
 
 function mostrar_transito(transito) {
-  console.log("Transito", transito);
-  
   // Mostrar la sección de resultados
   if (resultadoSection) {
     resultadoSection.style.display = "block";

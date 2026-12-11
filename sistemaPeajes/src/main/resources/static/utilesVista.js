@@ -276,7 +276,6 @@ function formatearEncabezado(campo) {
                     multiple : false,
                     onSelectItem: (indice, objeto) => {
                         alert(`Fila ${indice} seleccionada:\nNombre: ${objeto.cedula}`);
-                        console.log("Seleccionado:", indice, objeto.cedula);
                     },
                     mostrarOpcionInicial : true, 
                     id : 'lista-clientes'

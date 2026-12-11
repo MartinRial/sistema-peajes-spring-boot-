@@ -165,7 +165,6 @@
 
       //Procesa los mensajes recibidos por SSE
       function procesarMensajeSSE(mensaje) {
-        console.log("Mensaje recibido por SSE:", mensaje);
         var iframe = document.getElementById("contenidoFrame");
         var iframeWindow = iframe.contentWindow;
         iframeWindow.procesarResultadosSubmit(mensaje); //asumo que el iFrame tiene vistaWeb.js incluida

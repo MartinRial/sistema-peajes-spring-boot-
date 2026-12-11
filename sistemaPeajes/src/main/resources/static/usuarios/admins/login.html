@@ -28,13 +28,13 @@
         <form id="loginForm" action="/acceso/login" method="post" onsubmit="acceder(event);">
           <div class="mb-3">
             <label for="cedula" class="form-label">Cédula de identidad</label>
-            <input value="12345678" type="text" class="form-control" id="cedula" name="cedula" placeholder="Ej: 41234567" required pattern="[0-9]+" title="Solo números, sin puntos ni guiones" />
+            <input type="text" class="form-control" id="cedula" name="cedula" placeholder="Ingrese su cédula" required pattern="[0-9]+" title="Solo números, sin puntos ni guiones" />
             <div class="form-text">Solo números, sin puntos ni guiones.</div>
           </div>
 
           <div class="mb-4">
             <label for="password" class="form-label">Contraseña</label>
-            <input value="admin.123" type="password" class="form-control" id="contrasena" name="contrasena" placeholder="Ingrese su contraseña" required />
+            <input type="password" class="form-control" id="contrasena" name="contrasena" placeholder="Ingrese su contraseña" required />
           </div>
 
           <button type="submit" class="btn btn-primary w-100">
